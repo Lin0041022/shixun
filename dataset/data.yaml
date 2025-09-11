@@ -1,0 +1,25 @@
+path: dataset
+train: train
+val: val
+test: null
+names:
+  0: car
+  1: traffic light
+  2: bench
+  3: frisbee
+  4: stop sign
+  5: truck
+  6: airplane
+  7: boat
+  8: bus
+  9: fire hydrant
+  10: kite
+  11: person
+  12: train
+  13: chair
+download: https://github.com/ultralytics/assets/releases/download/v0.0.0/coco8.zip
+conf: 0.3
+iou: 0.8
+device: cuda
+imgsz: 640
+model: D:/大四上/ultralytics/runs/detect/train7/weights/last.pt

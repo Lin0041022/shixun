@@ -1,0 +1,14 @@
+car
+traffic light
+bench
+frisbee
+stop sign
+truck
+airplane
+boat
+bus
+fire hydrant
+kite
+person
+train
+chair
