@@ -1,11 +1,14 @@
+from __future__ import annotations
+
 import tkinter as tk
-from tkinter import ttk, messagebox
-from typing import Dict, Any
+from tkinter import messagebox, ttk
+from typing import Any
+
 from yaml_handler import YAMLHandler
 
 
 class DataYamlEditorWindow:
-    """数据集 data.yaml 标签编辑窗口，只编辑 names 字段，其他键保持不变"""
+    """数据集 data.yaml 标签编辑窗口，只编辑 names 字段，其他键保持不变."""
 
     def __init__(self, parent, yaml_path: str | None, on_loaded=None):
         self.parent = parent
@@ -20,16 +23,14 @@ class DataYamlEditorWindow:
         self.window.transient(parent)
         self.window.grab_set()
 
-        self.names_vars: Dict[int, tk.StringVar] = {}
+        self.names_vars: dict[int, tk.StringVar] = {}
 
-        self.data: Dict[str, Any] = {}
+        self.data: dict[str, Any] = {}
         # 若未提供路径，在窗口内选择
         if not self.yaml_path:
             from tkinter import filedialog
-            path = filedialog.askopenfilename(
-                title="选择数据集 data.yaml",
-                filetypes=[("YAML文件", "*.yaml *.yml")]
-            )
+
+            path = filedialog.askopenfilename(title="选择数据集 data.yaml", filetypes=[("YAML文件", "*.yaml *.yml")])
             if not path:
                 self.window.destroy()
                 return
@@ -134,5 +135,3 @@ class DataYamlEditorWindow:
             messagebox.showinfo("保存成功", f"已更新 names 到 {self.yaml_path}")
         else:
             messagebox.showerror("保存失败", "写入 YAML 时出错")
-
-

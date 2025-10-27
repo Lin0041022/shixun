@@ -1,6 +1,6 @@
 
     def create_main_frame(self):
-        """创建主界面框架"""
+        """创建主界面框架."""
         frame = ttk.Frame(self.root, padding="20")
         frame.grid(row=0, column=0, sticky="nsew")
 
