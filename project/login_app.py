@@ -1,25 +1,19 @@
 # login_app.py
-import tkinter as tk
 import re
+import tkinter as tk
+from hashlib import sha256
+from tkinter import filedialog, messagebox
+
 import mysql.connector
 from mysql.connector import Error
-from hashlib import sha256
-from PIL import Image,ImageTk
-from tkinter import ttk, filedialog, messagebox, Menu
-import os
-import json
-import yaml
-from typing import List, Dict, Any
-import cv2
-import threading
-import time
+
 # MySQL数据库配置
 DB_CONFIG = {
-    'host': 'localhost',
-    'database': 'yolo',  # 请修改为你的数据库名
-    'user': 'root',  # 请修改为你的MySQL用户名
-    'password': '123456',  # 请修改为你的MySQL密码
-    'port': 3306
+    "host": "localhost",
+    "database": "yolo",  # 请修改为你的数据库名
+    "user": "root",  # 请修改为你的MySQL用户名
+    "password": "123456",  # 请修改为你的MySQL密码
+    "port": 3306,
 }
 
 
@@ -28,7 +22,7 @@ class DatabaseManager:
         self.config = config
 
     def get_connection(self):
-        """获取数据库连接"""
+        """获取数据库连接."""
         try:
             connection = mysql.connector.connect(**self.config)
             return connection
@@ -37,11 +31,11 @@ class DatabaseManager:
             return None
 
     def hash_password(self, password):
-        """对密码进行哈希加密"""
-        return sha256(password.encode('utf-8')).hexdigest()
+        """对密码进行哈希加密."""
+        return sha256(password.encode("utf-8")).hexdigest()
 
     def register_user(self, username, password, avatar_path=None):
-        """注册新用户"""
+        """注册新用户."""
         try:
             connection = self.get_connection()
             if connection is None:
@@ -64,7 +58,7 @@ class DatabaseManager:
             return False
 
     def verify_user(self, username, password):
-        """验证用户登录"""
+        """验证用户登录."""
         try:
             connection = self.get_connection()
             if connection is None:
@@ -95,7 +89,7 @@ class DatabaseManager:
             return None
 
     def update_password(self, username, new_password):
-        """更新用户密码"""
+        """更新用户密码."""
         try:
             connection = self.get_connection()
             if connection is None:
@@ -118,7 +112,7 @@ class DatabaseManager:
             return False
 
     def get_user_by_username(self, username):
-        """根据用户名获取用户信息"""
+        """根据用户名获取用户信息."""
         try:
             connection = self.get_connection()
             if connection is None:
@@ -156,114 +150,114 @@ class LoginApp:
         self.create_login_ui()
 
     def create_login_ui(self):
-        """创建登录界面"""
+        """创建登录界面."""
         # 主框架
-        main_frame = tk.Frame(self.root, bg='#f0f0f0')
-        main_frame.pack(fill='both', expand=True, padx=20, pady=20)
+        main_frame = tk.Frame(self.root, bg="#f0f0f0")
+        main_frame.pack(fill="both", expand=True, padx=20, pady=20)
 
         # 标题
-        title_label = tk.Label(main_frame, text="用户登录", font=('Arial', 20, 'bold'), bg='#f0f0f0')
+        title_label = tk.Label(main_frame, text="用户登录", font=("Arial", 20, "bold"), bg="#f0f0f0")
         title_label.pack(pady=(20, 30))
 
         # 头像区域
-        avatar_frame = tk.Frame(main_frame, bg='#f0f0f0')
+        avatar_frame = tk.Frame(main_frame, bg="#f0f0f0")
         avatar_frame.pack(pady=10)
 
         # 创建头像显示画布
-        self.avatar_canvas = tk.Canvas(avatar_frame, width=100, height=100, bg='white', highlightthickness=2)
+        self.avatar_canvas = tk.Canvas(avatar_frame, width=100, height=100, bg="white", highlightthickness=2)
         self.avatar_canvas.pack()
         # 保存默认头像标识
-        self.default_avatar = self.avatar_canvas.create_oval(10, 10, 90, 90, fill='#cccccc', outline='#999999')
-        self.avatar_text = self.avatar_canvas.create_text(50, 50, text="头像", font=('Arial', 10))
+        self.default_avatar = self.avatar_canvas.create_oval(10, 10, 90, 90, fill="#cccccc", outline="#999999")
+        self.avatar_text = self.avatar_canvas.create_text(50, 50, text="头像", font=("Arial", 10))
 
         # 保存头像图片引用，防止被垃圾回收
         self.avatar_image = None
 
         # 登录表单
-        form_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        form_frame.pack(fill='x', padx=50, pady=20)
+        form_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        form_frame.pack(fill="x", padx=50, pady=20)
 
         # 用户名
-        username_frame = tk.Frame(form_frame, bg='#f0f0f0')
-        username_frame.pack(fill='x', pady=10)
+        username_frame = tk.Frame(form_frame, bg="#f0f0f0")
+        username_frame.pack(fill="x", pady=10)
 
-        tk.Label(username_frame, text="账号:", font=('Arial', 12), bg='#f0f0f0', width=8, anchor='w').pack(side='left')
-        self.username_entry = tk.Entry(username_frame, font=('Arial', 12), relief='solid', bd=1)
-        self.username_entry.pack(side='left', fill='x', expand=True, ipady=3)
+        tk.Label(username_frame, text="账号:", font=("Arial", 12), bg="#f0f0f0", width=8, anchor="w").pack(side="left")
+        self.username_entry = tk.Entry(username_frame, font=("Arial", 12), relief="solid", bd=1)
+        self.username_entry.pack(side="left", fill="x", expand=True, ipady=3)
         # 绑定用户名输入事件
-        self.username_entry.bind('<KeyRelease>', self.on_username_change)
+        self.username_entry.bind("<KeyRelease>", self.on_username_change)
 
         # 密码
-        password_frame = tk.Frame(form_frame, bg='#f0f0f0')
-        password_frame.pack(fill='x', pady=10)
+        password_frame = tk.Frame(form_frame, bg="#f0f0f0")
+        password_frame.pack(fill="x", pady=10)
 
-        tk.Label(password_frame, text="密码:", font=('Arial', 12), bg='#f0f0f0', width=8, anchor='w').pack(side='left')
-        self.password_entry = tk.Entry(password_frame, font=('Arial', 12), show='*', relief='solid', bd=1)
-        self.password_entry.pack(side='left', fill='x', expand=True, ipady=3)
+        tk.Label(password_frame, text="密码:", font=("Arial", 12), bg="#f0f0f0", width=8, anchor="w").pack(side="left")
+        self.password_entry = tk.Entry(password_frame, font=("Arial", 12), show="*", relief="solid", bd=1)
+        self.password_entry.pack(side="left", fill="x", expand=True, ipady=3)
 
         # 按钮区域
-        button_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        button_frame.pack(fill='x', padx=50, pady=30)
+        button_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        button_frame.pack(fill="x", padx=50, pady=30)
 
         # 登录按钮
         login_btn = tk.Button(
             button_frame,
             text="登录",
-            font=('Arial', 12, 'bold'),
-            bg='#4CAF50',
-            fg='white',
-            relief='flat',
+            font=("Arial", 12, "bold"),
+            bg="#4CAF50",
+            fg="white",
+            relief="flat",
             padx=20,
-            command=self.login
+            command=self.login,
         )
-        login_btn.pack(side='left', padx=5)
+        login_btn.pack(side="left", padx=5)
 
         # 注册按钮
         register_btn = tk.Button(
             button_frame,
             text="注册",
-            font=('Arial', 12, 'bold'),
-            bg='#2196F3',
-            fg='white',
-            relief='flat',
+            font=("Arial", 12, "bold"),
+            bg="#2196F3",
+            fg="white",
+            relief="flat",
             padx=20,
-            command=self.open_register_window
+            command=self.open_register_window,
         )
-        register_btn.pack(side='left', padx=5)
+        register_btn.pack(side="left", padx=5)
 
         # 重置密码按钮
         reset_btn = tk.Button(
             button_frame,
             text="重置密码",
-            font=('Arial', 12, 'bold'),
-            bg='#FF9800',
-            fg='white',
-            relief='flat',
+            font=("Arial", 12, "bold"),
+            bg="#FF9800",
+            fg="white",
+            relief="flat",
             padx=20,
-            command=self.open_reset_password_window
+            command=self.open_reset_password_window,
         )
-        reset_btn.pack(side='left', padx=5)
+        reset_btn.pack(side="left", padx=5)
 
         # 绑定回车键登录
-        self.root.bind('<Return>', lambda event: self.login())
+        self.root.bind("<Return>", lambda event: self.login())
 
     def validate_username(self, username):
-        """验证用户名格式"""
-        return re.match(r'^\d{8}$', username) is not None
+        """验证用户名格式."""
+        return re.match(r"^\d{8}$", username) is not None
 
     def validate_password(self, password):
-        """验证密码格式"""
+        """验证密码格式."""
         if len(password) < 8:
             return False
 
         # 检查是否包含大小写字母
-        has_lower = re.search(r'[a-z]', password) is not None
-        has_upper = re.search(r'[A-Z]', password) is not None
+        has_lower = re.search(r"[a-z]", password) is not None
+        has_upper = re.search(r"[A-Z]", password) is not None
 
         return has_lower and has_upper
 
     def login(self):
-        """处理登录"""
+        """处理登录."""
         username = self.username_entry.get().strip()
         password = self.password_entry.get()
 
@@ -277,28 +271,24 @@ class LoginApp:
 
         user = db_manager.verify_user(username, password)
         if user:
-            self.current_user = {
-                'id': user[0],
-                'username': user[1],
-                'avatar_path': user[2]
-            }
+            self.current_user = {"id": user[0], "username": user[1], "avatar_path": user[2]}
             messagebox.showinfo("成功", f"欢迎，{username}！")
             self.show_main_menu()
         else:
             messagebox.showerror("错误", "账号或密码错误")
 
     def open_register_window(self):
-        """打开注册窗口"""
+        """打开注册窗口."""
         self.root.withdraw()  # 隐藏登录窗口
         RegisterWindow(self.root, self)  # 传递self以便回调
 
     def open_reset_password_window(self):
-        """打开重置密码窗口"""
+        """打开重置密码窗口."""
         self.root.withdraw()  # 隐藏登录窗口
         ResetPasswordWindow(self.root, self)  # 传递self以便回调
 
     def show_main_menu(self):
-        """显示主菜单"""
+        """显示主菜单."""
         # 隐藏登录窗口
         self.root.withdraw()
 
@@ -307,12 +297,12 @@ class LoginApp:
         menu_window.title("主菜单")
         menu_window.geometry("800x600")
         menu_window.minsize(600, 400)  # 设置最小尺寸
-        #menu_window.resizable(False, False)
+        # menu_window.resizable(False, False)
 
         MainMenu(menu_window, self.current_user, self.root)
 
     def on_username_change(self, event):
-        """当用户名输入变化时触发"""
+        """当用户名输入变化时触发."""
         username = self.username_entry.get().strip()
         if len(username) == 8 and username.isdigit():
             # 查询用户信息
@@ -325,9 +315,10 @@ class LoginApp:
             self.show_default_avatar()
 
     def load_avatar(self, avatar_path):
-        """加载并显示用户头像"""
+        """加载并显示用户头像."""
         try:
             from PIL import Image, ImageTk
+
             # 打开头像图片
             image = Image.open(avatar_path)
             # 调整图片大小以适应画布
@@ -346,12 +337,12 @@ class LoginApp:
             self.show_default_avatar()
 
     def show_default_avatar(self):
-        """显示默认头像"""
+        """显示默认头像."""
         # 清除可能存在的头像
         self.avatar_canvas.delete("all")
         # 重新创建默认头像
-        self.default_avatar = self.avatar_canvas.create_oval(10, 10, 90, 90, fill='#cccccc', outline='#999999')
-        self.avatar_text = self.avatar_canvas.create_text(50, 50, text="头像", font=('Arial', 10))
+        self.default_avatar = self.avatar_canvas.create_oval(10, 10, 90, 90, fill="#cccccc", outline="#999999")
+        self.avatar_text = self.avatar_canvas.create_text(50, 50, text="头像", font=("Arial", 10))
         # 清除图片引用
         self.avatar_image = None
 
@@ -371,119 +362,120 @@ class RegisterWindow:
         self.create_ui()
 
     def create_ui(self):
-        """创建注册界面"""
-        main_frame = tk.Frame(self.window, bg='#f0f0f0')
-        main_frame.pack(fill='both', expand=True, padx=20, pady=20)
+        """创建注册界面."""
+        main_frame = tk.Frame(self.window, bg="#f0f0f0")
+        main_frame.pack(fill="both", expand=True, padx=20, pady=20)
 
         # 标题
-        title_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        title_frame.pack(fill='x', pady=(0, 20))
+        title_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        title_frame.pack(fill="x", pady=(0, 20))
 
-
-
-        title_label = tk.Label(title_frame, text="用户注册", font=('Arial', 16, 'bold'), bg='#f0f0f0')
+        title_label = tk.Label(title_frame, text="用户注册", font=("Arial", 16, "bold"), bg="#f0f0f0")
         title_label.pack()
 
         # 用户名
-        username_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        username_frame.pack(fill='x', pady=10)
+        username_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        username_frame.pack(fill="x", pady=10)
 
-        tk.Label(username_frame, text="账号:", font=('Arial', 11), bg='#f0f0f0', width=8).pack(side='left')
-        self.username_entry = tk.Entry(username_frame, font=('Arial', 11), relief='solid', bd=1)
-        self.username_entry.pack(side='left', fill='x', expand=True, ipady=2)
+        tk.Label(username_frame, text="账号:", font=("Arial", 11), bg="#f0f0f0", width=8).pack(side="left")
+        self.username_entry = tk.Entry(username_frame, font=("Arial", 11), relief="solid", bd=1)
+        self.username_entry.pack(side="left", fill="x", expand=True, ipady=2)
         # 绑定事件
-        #self.username_entry.bind('<FocusIn>', lambda e: self.show_tip("账号必须是8位数字"))
-        #self.username_entry.bind('<FocusOut>', lambda e: self.hide_tip())
+        # self.username_entry.bind('<FocusIn>', lambda e: self.show_tip("账号必须是8位数字"))
+        # self.username_entry.bind('<FocusOut>', lambda e: self.hide_tip())
         # 密码
-        password_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        password_frame.pack(fill='x', pady=(10,5))
+        password_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        password_frame.pack(fill="x", pady=(10, 5))
 
-        tk.Label(password_frame, text="密码:", font=('Arial', 11), bg='#f0f0f0', width=8).pack(side='left')
-        self.password_entry = tk.Entry(password_frame, font=('Arial', 11), show='*', relief='solid', bd=1)
-        self.password_entry.pack(side='left', fill='x', expand=True, ipady=2)
+        tk.Label(password_frame, text="密码:", font=("Arial", 11), bg="#f0f0f0", width=8).pack(side="left")
+        self.password_entry = tk.Entry(password_frame, font=("Arial", 11), show="*", relief="solid", bd=1)
+        self.password_entry.pack(side="left", fill="x", expand=True, ipady=2)
         # 绑定事件
-        #self.password_entry.bind('<FocusIn>', lambda e: self.show_tip("密码必须包含大小写字母，至少8位"))
-        #self.password_entry.bind('<FocusOut>', lambda e: self.hide_tip())
+        # self.password_entry.bind('<FocusIn>', lambda e: self.show_tip("密码必须包含大小写字母，至少8位"))
+        # self.password_entry.bind('<FocusOut>', lambda e: self.hide_tip())
         # 确认密码
-        confirm_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        confirm_frame.pack(fill='x', pady=(10,5))
+        confirm_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        confirm_frame.pack(fill="x", pady=(10, 5))
 
         # 创建提示标签（初始隐藏）
-        self.tip_label = tk.Label(main_frame, text="", font=('Arial', 10), fg='blue', bg='#f0f0f0')
-        self.tip_label.pack(fill='x', pady=5)
+        self.tip_label = tk.Label(main_frame, text="", font=("Arial", 10), fg="blue", bg="#f0f0f0")
+        self.tip_label.pack(fill="x", pady=5)
         self.tip_label.pack_forget()  # 初始隐藏
 
-        tk.Label(confirm_frame, text="确认密码:", font=('Arial', 11), bg='#f0f0f0', width=8).pack(side='left')
-        self.confirm_entry = tk.Entry(confirm_frame, font=('Arial', 11), show='*', relief='solid', bd=1)
-        self.confirm_entry.pack(side='left', fill='x', expand=True, ipady=2)
+        tk.Label(confirm_frame, text="确认密码:", font=("Arial", 11), bg="#f0f0f0", width=8).pack(side="left")
+        self.confirm_entry = tk.Entry(confirm_frame, font=("Arial", 11), show="*", relief="solid", bd=1)
+        self.confirm_entry.pack(side="left", fill="x", expand=True, ipady=2)
         # 绑定事件
-        #self.confirm_entry.bind('<FocusIn>', lambda e: self.show_tip("请再次输入密码"))
-        #self.confirm_entry.bind('<FocusOut>', lambda e: self.hide_tip())
+        # self.confirm_entry.bind('<FocusIn>', lambda e: self.show_tip("请再次输入密码"))
+        # self.confirm_entry.bind('<FocusOut>', lambda e: self.hide_tip())
 
         # 头像选择
-        avatar_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        avatar_frame.pack(fill='x', pady=15)
+        avatar_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        avatar_frame.pack(fill="x", pady=15)
 
-        tk.Label(avatar_frame, text="头像:", font=('Arial', 11), bg='#f0f0f0', width=8).pack(side='left')
+        tk.Label(avatar_frame, text="头像:", font=("Arial", 11), bg="#f0f0f0", width=8).pack(side="left")
         self.avatar_path_var = tk.StringVar()
-        tk.Entry(avatar_frame, textvariable=self.avatar_path_var, font=('Arial', 11), state='readonly').pack(
-            side='left', fill='x', expand=True, ipady=2)
-        tk.Button(avatar_frame, text="选择", command=self.select_avatar, font=('Arial', 9)).pack(side='right',
-                                                                                                 padx=(5, 0))
+        tk.Entry(avatar_frame, textvariable=self.avatar_path_var, font=("Arial", 11), state="readonly").pack(
+            side="left", fill="x", expand=True, ipady=2
+        )
+        tk.Button(avatar_frame, text="选择", command=self.select_avatar, font=("Arial", 9)).pack(
+            side="right", padx=(5, 0)
+        )
 
         # 按钮
-        button_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        button_frame.pack(fill='x', pady=20)
+        button_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        button_frame.pack(fill="x", pady=20)
 
         tk.Button(
             button_frame,
             text="注册",
-            font=('Arial', 12, 'bold'),
-            bg='#4CAF50',
-            fg='white',
-            relief='flat',
+            font=("Arial", 12, "bold"),
+            bg="#4CAF50",
+            fg="white",
+            relief="flat",
             padx=20,
-            command=self.register
-        ).pack(side='left', padx=10)
+            command=self.register,
+        ).pack(side="left", padx=10)
 
         tk.Button(
             button_frame,
             text="取消",
-            font=('Arial', 12, 'bold'),
-            bg='#f44336',
-            fg='white',
-            relief='flat',
+            font=("Arial", 12, "bold"),
+            bg="#f44336",
+            fg="white",
+            relief="flat",
             padx=20,
-            command=self.go_back
-        ).pack(side='right', padx=10)
+            command=self.go_back,
+        ).pack(side="right", padx=10)
         # 在界面创建完成后绑定事件
-        self.username_entry.bind('<FocusIn>', lambda e: self.show_tip("账号必须是8位数字"))
-        self.username_entry.bind('<FocusOut>', lambda e: self.hide_tip())
-        self.password_entry.bind('<FocusIn>', lambda e: self.show_tip("密码必须包含大小写字母，至少8位"))
-        self.password_entry.bind('<FocusOut>', lambda e: self.hide_tip())
-        self.confirm_entry.bind('<FocusIn>', lambda e: self.show_tip("请再次输入密码"))
-        self.confirm_entry.bind('<FocusOut>', lambda e: self.hide_tip())
+        self.username_entry.bind("<FocusIn>", lambda e: self.show_tip("账号必须是8位数字"))
+        self.username_entry.bind("<FocusOut>", lambda e: self.hide_tip())
+        self.password_entry.bind("<FocusIn>", lambda e: self.show_tip("密码必须包含大小写字母，至少8位"))
+        self.password_entry.bind("<FocusOut>", lambda e: self.hide_tip())
+        self.confirm_entry.bind("<FocusIn>", lambda e: self.show_tip("请再次输入密码"))
+        self.confirm_entry.bind("<FocusOut>", lambda e: self.hide_tip())
+
     def show_tip(self, text):
-        """显示提示信息"""
+        """显示提示信息."""
         if self.tip_label:
             self.tip_label.config(text=text)
-            self.tip_label.pack(fill='x', pady=5)  # 显示提示标签
+            self.tip_label.pack(fill="x", pady=5)  # 显示提示标签
 
     def hide_tip(self):
-        """隐藏提示信息"""
+        """隐藏提示信息."""
         if self.tip_label:
             self.tip_label.pack_forget()
+
     def select_avatar(self):
-        """选择头像"""
+        """选择头像."""
         file_path = filedialog.askopenfilename(
-            title="选择头像",
-            filetypes=[("图片文件", "*.png *.jpg *.jpeg *.gif *.bmp")]
+            title="选择头像", filetypes=[("图片文件", "*.png *.jpg *.jpeg *.gif *.bmp")]
         )
         if file_path:
             self.avatar_path_var.set(file_path)
 
     def register(self):
-        """处理注册"""
+        """处理注册."""
         username = self.username_entry.get().strip()
         password = self.password_entry.get()
         confirm_password = self.confirm_entry.get()
@@ -494,7 +486,7 @@ class RegisterWindow:
             messagebox.showerror("错误", "请填写所有必填字段")
             return
 
-        if not re.match(r'^\d{8}$', username):
+        if not re.match(r"^\d{8}$", username):
             messagebox.showerror("错误", "账号必须是8位数字")
             return
 
@@ -502,7 +494,7 @@ class RegisterWindow:
             messagebox.showerror("错误", "密码长度不能少于8位")
             return
 
-        if not re.search(r'[a-z]', password) or not re.search(r'[A-Z]', password):
+        if not re.search(r"[a-z]", password) or not re.search(r"[A-Z]", password):
             messagebox.showerror("错误", "密码必须包含大小写字母")
             return
 
@@ -519,12 +511,12 @@ class RegisterWindow:
             messagebox.showerror("错误", "该账号已存在")
 
     def go_back(self):
-        """返回登录页面"""
+        """返回登录页面."""
         self.window.destroy()
         self.login_app.root.deiconify()  # 显示登录窗口
 
     def on_closing(self):
-        """窗口关闭事件"""
+        """窗口关闭事件."""
         self.go_back()
 
 
@@ -543,79 +535,79 @@ class ResetPasswordWindow:
         self.create_ui()
 
     def create_ui(self):
-        """创建重置密码界面"""
-        main_frame = tk.Frame(self.window, bg='#f0f0f0')
-        main_frame.pack(fill='both', expand=True, padx=20, pady=20)
+        """创建重置密码界面."""
+        main_frame = tk.Frame(self.window, bg="#f0f0f0")
+        main_frame.pack(fill="both", expand=True, padx=20, pady=20)
 
         # 标题和返回按钮行
-        title_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        title_frame.pack(fill='x', pady=(0, 20))
+        title_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        title_frame.pack(fill="x", pady=(0, 20))
 
         tk.Button(
             title_frame,
             text="← 返回",
-            font=('Arial', 10),
-            bg='#9E9E9E',
-            fg='white',
-            relief='flat',
-            command=self.go_back
-        ).pack(side='left')
+            font=("Arial", 10),
+            bg="#9E9E9E",
+            fg="white",
+            relief="flat",
+            command=self.go_back,
+        ).pack(side="left")
 
-        title_label = tk.Label(title_frame, text="重置密码", font=('Arial', 16, 'bold'), bg='#f0f0f0')
-        title_label.pack(side='right')
+        title_label = tk.Label(title_frame, text="重置密码", font=("Arial", 16, "bold"), bg="#f0f0f0")
+        title_label.pack(side="right")
 
         # 用户名
-        username_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        username_frame.pack(fill='x', pady=10)
+        username_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        username_frame.pack(fill="x", pady=10)
 
-        tk.Label(username_frame, text="账号:", font=('Arial', 11), bg='#f0f0f0', width=8).pack(side='left')
-        self.username_entry = tk.Entry(username_frame, font=('Arial', 11), relief='solid', bd=1)
-        self.username_entry.pack(side='left', fill='x', expand=True, ipady=2)
+        tk.Label(username_frame, text="账号:", font=("Arial", 11), bg="#f0f0f0", width=8).pack(side="left")
+        self.username_entry = tk.Entry(username_frame, font=("Arial", 11), relief="solid", bd=1)
+        self.username_entry.pack(side="left", fill="x", expand=True, ipady=2)
 
         # 新密码
-        password_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        password_frame.pack(fill='x', pady=10)
+        password_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        password_frame.pack(fill="x", pady=10)
 
-        tk.Label(password_frame, text="新密码:", font=('Arial', 11), bg='#f0f0f0', width=8).pack(side='left')
-        self.password_entry = tk.Entry(password_frame, font=('Arial', 11), show='*', relief='solid', bd=1)
-        self.password_entry.pack(side='left', fill='x', expand=True, ipady=2)
+        tk.Label(password_frame, text="新密码:", font=("Arial", 11), bg="#f0f0f0", width=8).pack(side="left")
+        self.password_entry = tk.Entry(password_frame, font=("Arial", 11), show="*", relief="solid", bd=1)
+        self.password_entry.pack(side="left", fill="x", expand=True, ipady=2)
 
         # 确认密码
-        confirm_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        confirm_frame.pack(fill='x', pady=10)
+        confirm_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        confirm_frame.pack(fill="x", pady=10)
 
-        tk.Label(confirm_frame, text="确认密码:", font=('Arial', 11), bg='#f0f0f0', width=8).pack(side='left')
-        self.confirm_entry = tk.Entry(confirm_frame, font=('Arial', 11), show='*', relief='solid', bd=1)
-        self.confirm_entry.pack(side='left', fill='x', expand=True, ipady=2)
+        tk.Label(confirm_frame, text="确认密码:", font=("Arial", 11), bg="#f0f0f0", width=8).pack(side="left")
+        self.confirm_entry = tk.Entry(confirm_frame, font=("Arial", 11), show="*", relief="solid", bd=1)
+        self.confirm_entry.pack(side="left", fill="x", expand=True, ipady=2)
 
         # 按钮
-        button_frame = tk.Frame(main_frame, bg='#f0f0f0')
-        button_frame.pack(fill='x', pady=20)
+        button_frame = tk.Frame(main_frame, bg="#f0f0f0")
+        button_frame.pack(fill="x", pady=20)
 
         tk.Button(
             button_frame,
             text="重置",
-            font=('Arial', 12, 'bold'),
-            bg='#FF9800',
-            fg='white',
-            relief='flat',
+            font=("Arial", 12, "bold"),
+            bg="#FF9800",
+            fg="white",
+            relief="flat",
             padx=20,
-            command=self.reset_password
-        ).pack(side='left', padx=10)
+            command=self.reset_password,
+        ).pack(side="left", padx=10)
 
         tk.Button(
             button_frame,
             text="取消",
-            font=('Arial', 12, 'bold'),
-            bg='#f44336',
-            fg='white',
-            relief='flat',
+            font=("Arial", 12, "bold"),
+            bg="#f44336",
+            fg="white",
+            relief="flat",
             padx=20,
-            command=self.go_back
-        ).pack(side='right', padx=10)
+            command=self.go_back,
+        ).pack(side="right", padx=10)
 
     def reset_password(self):
-        """处理密码重置"""
+        """处理密码重置."""
         username = self.username_entry.get().strip()
         password = self.password_entry.get()
         confirm_password = self.confirm_entry.get()
@@ -636,7 +628,7 @@ class ResetPasswordWindow:
             messagebox.showerror("错误", "密码长度不能少于8位")
             return
 
-        if not re.search(r'[a-z]', password) or not re.search(r'[A-Z]', password):
+        if not re.search(r"[a-z]", password) or not re.search(r"[A-Z]", password):
             messagebox.showerror("错误", "密码必须包含大小写字母")
             return
 
@@ -653,12 +645,12 @@ class ResetPasswordWindow:
             messagebox.showerror("错误", "密码重置失败")
 
     def go_back(self):
-        """返回登录页面"""
+        """返回登录页面."""
         self.window.destroy()
         self.login_app.root.deiconify()  # 显示登录窗口
 
     def on_closing(self):
-        """窗口关闭事件"""
+        """窗口关闭事件."""
         self.go_back()
 
 
