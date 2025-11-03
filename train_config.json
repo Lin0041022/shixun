@@ -1,12 +1,12 @@
 {
-    "epochs": 100,
-    "patience": 100,
-    "batch": 16,
-    "imgsz": 640,
-    "save": true,
-    "cache": false,
-    "device": "0",
-    "workers": 8,
-    "project": "None",
-    "name": "None"
+  "epochs": 100,
+  "patience": 100,
+  "batch": 16,
+  "imgsz": 640,
+  "save": true,
+  "cache": false,
+  "device": "0",
+  "workers": 8,
+  "project": "None",
+  "name": "None"
 }
