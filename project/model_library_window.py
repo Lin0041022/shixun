@@ -1,9 +1,9 @@
-import tkinter as tk
-from tkinter import ttk, messagebox
 import os
+import tkinter as tk
 import urllib.request
-from yaml_handler import YAMLHandler
+from tkinter import messagebox, ttk
 
+from yaml_handler import YAMLHandler
 
 PRETRAINED = [
     ("YOLOv8n", "https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8n.pt"),
@@ -69,12 +69,12 @@ class ModelLibraryWindow:
             filename = os.path.join(save_dir, os.path.basename(url))
             if not os.path.exists(filename):
                 urllib.request.urlretrieve(url, filename)
-            
+
             # 更新主程序中的模型名称
             self.parent.selected_model = name
-            
+
             messagebox.showinfo("完成", f"模型已就绪: {filename}")
-            
+
             # 更新训练YAML文件中的model参数
             if os.path.exists(self.train_yaml_path):
                 self.yaml.update_yaml(self.train_yaml_path, {"model": filename})

@@ -1,13 +1,14 @@
-import tkinter as tk
-from tkinter import ttk, messagebox
-import os
 import json
-import yaml
+import os
+import tkinter as tk
+from tkinter import messagebox, ttk
+
 from yaml_handler import YAMLHandler
 
 
 class InferParamsWindow:
-    """推理参数设置窗口"""
+    """推理参数设置窗口."""
+
     def __init__(self, parent, config, data_yaml_path=""):
         self.parent = parent
         self.config = config
@@ -15,7 +16,7 @@ class InferParamsWindow:
         self.yaml_handler = YAMLHandler()
         # 固定预测配置文件路径
         self.fixed_predict_yaml = r"D:\大四上\ultralytics\cfg\predict.yaml"
-        
+
         self.window = tk.Toplevel(parent)
         self.window.title("推理参数设置")
         self.window.geometry("500x500")
@@ -23,17 +24,17 @@ class InferParamsWindow:
 
         self.window.transient(parent)
         self.window.grab_set()
-        
+
         # 加载已保存的参数
         self.load_saved_params()
 
         self.create_widgets()
-    
+
     def load_saved_params(self):
-        """从文件加载已保存的参数"""
+        """从文件加载已保存的参数."""
         try:
             if os.path.exists("infer_config.json"):
-                with open("infer_config.json", "r", encoding="utf-8") as f:
+                with open("infer_config.json", encoding="utf-8") as f:
                     saved_config = json.load(f)
                     self.config.update(saved_config)
         except Exception as e:
@@ -116,16 +117,16 @@ class InferParamsWindow:
         ttk.Button(btn_frame, text="取消", command=self.window.destroy).grid(row=0, column=3, padx=6)
 
     def browse_data_yaml(self):
-        """禁用：固定读取，不再打开文件管理器"""
+        """禁用：固定读取，不再打开文件管理器."""
         messagebox.showinfo("提示", "已固定读取 cfg/predict.yaml，不支持浏览选择。")
 
     def load_data_yaml(self):
-        """加载data.yaml文件"""
+        """加载data.yaml文件."""
         yaml_path = self.fixed_predict_yaml
         if not yaml_path:
             messagebox.showwarning("警告", "请先选择data.yaml文件！")
             return
-        
+
         try:
             yaml_data = self.yaml_handler.load_yaml(yaml_path)
             if yaml_data:
@@ -136,7 +137,7 @@ class InferParamsWindow:
             messagebox.showerror("错误", f"加载data.yaml时出错: {e}")
 
     def update_ui_from_yaml(self, yaml_data):
-        """从YAML数据更新界面参数"""
+        """从YAML数据更新界面参数."""
         self.project_var.set(str(yaml_data.get("project", "")))
         self.name_var.set(str(yaml_data.get("name", "")))
         self.show_var.set(bool(yaml_data.get("show", False)))
@@ -149,12 +150,12 @@ class InferParamsWindow:
         self.show_boxes_var.set(bool(yaml_data.get("show_boxes", True)))
 
     def save_to_yaml(self):
-        """保存参数到data.yaml文件"""
+        """保存参数到data.yaml文件."""
         yaml_path = self.fixed_predict_yaml
         if not yaml_path:
             messagebox.showwarning("警告", "请先选择data.yaml文件！")
             return
-        
+
         try:
             # 仅更新界面涉及到的键，其他键保持不变
             updates = {k: v for k, v in self.get_current_params().items() if v is not None and v != ""}
@@ -167,7 +168,7 @@ class InferParamsWindow:
             messagebox.showerror("错误", f"保存到data.yaml时出错: {e}")
 
     def get_current_params(self):
-        """获取当前界面参数"""
+        """获取当前界面参数."""
         return {
             "project": self.project_var.get(),
             "name": self.name_var.get(),
@@ -186,15 +187,15 @@ class InferParamsWindow:
         self.load_data_yaml()
 
     def save_and_close(self):
-        """保存参数并关闭窗口"""
+        """保存参数并关闭窗口."""
         try:
             # 更新配置
             self.config.update(self.get_current_params())
-            
+
             # 保存到JSON文件
             with open("infer_config.json", "w", encoding="utf-8") as f:
                 json.dump(self.config, f, ensure_ascii=False, indent=4)
-            
+
             messagebox.showinfo("保存成功", "推理参数已保存")
         except Exception as e:
             messagebox.showerror("保存失败", f"保存推理参数时出错: {e}")
