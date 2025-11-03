@@ -1,10 +1,13 @@
+from __future__ import annotations
+
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import messagebox, ttk
+
 from yaml_handler import YAMLHandler
 
 
 class ModelParamsWindow:
-    """模型参数设置窗口：从推理所用的 YAML 读取/保存 conf、iou、device、imgsz"""
+    """模型参数设置窗口：从推理所用的 YAML 读取/保存 conf、iou、device、imgsz."""
 
     def __init__(self, parent, infer_yaml_path: str | None, on_loaded=None):
         self.parent = parent
@@ -22,9 +25,9 @@ class ModelParamsWindow:
         # 若未提供路径，在窗口内选择
         if not self.infer_yaml_path:
             from tkinter import filedialog
+
             path = filedialog.askopenfilename(
-                title="选择推理配置YAML（例如 predict.yaml）",
-                filetypes=[("YAML文件", "*.yaml *.yml")]
+                title="选择推理配置YAML（例如 predict.yaml）", filetypes=[("YAML文件", "*.yaml *.yml")]
             )
             if not path:
                 self.window.destroy()
@@ -51,7 +54,9 @@ class ModelParamsWindow:
 
         ttk.Label(frame, text="Device (device)").grid(row=2, column=0, sticky="w", pady=6)
         self.device_var = tk.StringVar(value="")
-        ttk.Combobox(frame, textvariable=self.device_var, values=["", "cpu", "cuda", "0", "1"], state="readonly").grid(row=2, column=1, sticky="w")
+        ttk.Combobox(frame, textvariable=self.device_var, values=["", "cpu", "cuda", "0", "1"], state="readonly").grid(
+            row=2, column=1, sticky="w"
+        )
 
         ttk.Label(frame, text="Image Size (imgsz)").grid(row=3, column=0, sticky="w", pady=6)
         self.imgsz_var = tk.StringVar(value="640")
@@ -96,5 +101,3 @@ class ModelParamsWindow:
                 messagebox.showerror("保存失败", "写入 YAML 失败")
         except Exception as e:
             messagebox.showerror("错误", str(e))
-
-
