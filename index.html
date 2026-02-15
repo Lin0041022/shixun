@@ -1,106 +1,106 @@
 <html>
-<head>
+  <head>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-        header {
-            background-color: #f0f8ff;
-            padding: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .container {
-            display: flex;
-            flex-grow: 1;
-            padding: 10px;
-        }
-        .sidebar {
-            width: 200px; /* 调整为合适的宽度 */
-            background-color: #e0e0e0;
-            padding: 10px;
-            margin-right: 10px;
-        }
-        .content {
-            flex-grow: 1;
-            display: flex;
-            gap: 10px;
-        }
-        .section {
-            background-color: #ffffff;
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: center;
-        }
-        .controls {
-            width: 300px;
-            background-color: #e0e0e0;
-            padding: 10px;
-        }
-        button {
-            margin-bottom: 5px;
-            width: 100%;
-        }
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+      header {
+        background-color: #f0f8ff;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .container {
+        display: flex;
+        flex-grow: 1;
+        padding: 10px;
+      }
+      .sidebar {
+        width: 200px; /* 调整为合适的宽度 */
+        background-color: #e0e0e0;
+        padding: 10px;
+        margin-right: 10px;
+      }
+      .content {
+        flex-grow: 1;
+        display: flex;
+        gap: 10px;
+      }
+      .section {
+        background-color: #ffffff;
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+      .controls {
+        width: 300px;
+        background-color: #e0e0e0;
+        padding: 10px;
+      }
+      button {
+        margin-bottom: 5px;
+        width: 100%;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <div>
-            <img src="https://placehold.co/40x40" alt="用户头像">
-            <span>欢迎, 12345678!</span>
-        </div>
-        <button>退出登录</button>
+      <div>
+        <img src="https://placehold.co/40x40" alt="用户头像" />
+        <span>欢迎, 12345678!</span>
+      </div>
+      <button>退出登录</button>
     </header>
     <div class="container">
-        <div class="sidebar">
-            <h3>操作中心</h3>
-            <button>打开图</button>
-            <button>打开视</button>
-            <button>打开摄</button>
-            <button>最近文</button>
-            <button>保存结</button>
-            <button>批量检</button>
-            <button>退出</button>
+      <div class="sidebar">
+        <h3>操作中心</h3>
+        <button>打开图</button>
+        <button>打开视</button>
+        <button>打开摄</button>
+        <button>最近文</button>
+        <button>保存结</button>
+        <button>批量检</button>
+        <button>退出</button>
+      </div>
+      <div class="content">
+        <div class="section">
+          <h4>源文件展示</h4>
+          <p>图片/视频/摄像头</p>
+          <p>暂无内容</p>
         </div>
-        <div class="content">
-            <div class="section">
-                <h4>源文件展示</h4>
-                <p>图片/视频/摄像头</p>
-                <p>暂无内容</p>
-            </div>
-            <div class="section">
-                <h4>预测结果文件展示</h4>
-                <p>图片/视频/摄像头</p>
-                <p>暂无内容</p>
-            </div>
+        <div class="section">
+          <h4>预测结果文件展示</h4>
+          <p>图片/视频/摄像头</p>
+          <p>暂无内容</p>
         </div>
-        <div class="controls">
-            <h4>模型与数据</h4>
-            <button>加载模型</button>
-            <button>模型库</button>
-            <button>模型参数</button>
-            <button>加载data.yaml</button>
-            <h4>训练与推理控制</h4>
-            <div>
-                <h5>训练</h5>
-                <button>调整参数</button>
-                <button>开始</button>
-                <button>暂停</button>
-                <button>停止</button>
-            </div>
-            <div>
-                <h5>推理</h5>
-                <button>调整参数</button>
-                <button>开始</button>
-                <button>停止</button>
-            </div>
+      </div>
+      <div class="controls">
+        <h4>模型与数据</h4>
+        <button>加载模型</button>
+        <button>模型库</button>
+        <button>模型参数</button>
+        <button>加载data.yaml</button>
+        <h4>训练与推理控制</h4>
+        <div>
+          <h5>训练</h5>
+          <button>调整参数</button>
+          <button>开始</button>
+          <button>暂停</button>
+          <button>停止</button>
         </div>
+        <div>
+          <h5>推理</h5>
+          <button>调整参数</button>
+          <button>开始</button>
+          <button>停止</button>
+        </div>
+      </div>
     </div>
-</body>
+  </body>
 </html>
